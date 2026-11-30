@@ -34,6 +34,7 @@ local function setup_fzf()
       git_icons = true,
       file_icons = true,
       color_icons = true,
+      no_ignore = true,
     },
     grep = {
       prompt = " ",
