@@ -200,8 +200,8 @@ vim.notify = function(msg, level, opts)
   orig_notify(msg, level, opts)
 end
 
----@diagnostic disable-next-line: duplicate-set-field
 vim.api.nvim_echo = function(chunks, history, opts)
+  opts = opts or {}  -- add this line
   if _in_notify then orig_echo(chunks, history, opts); return end
   local full = table.concat(vim.tbl_map(function(c) return c[1] or "" end, chunks))
   if is_from_lsp(full) then
@@ -210,4 +210,22 @@ vim.api.nvim_echo = function(chunks, history, opts)
     return
   end
   orig_echo(chunks, history, opts)
+end
+
+---@diagnostic disable-next-line: duplicate-set-field
+vim.api.nvim_echo = function(chunks, history, opts)
+  chunks  = type(chunks) == "table" and chunks or {}
+  opts    = type(opts) == "table" and opts or {}
+  history = history == true
+
+  if not _in_notify then
+    local full = table.concat(vim.tbl_map(function(c) return c[1] or "" end, chunks))
+    if is_from_lsp(full) then
+      log_entry(full)
+      notify_once(fingerprint(full))
+      return
+    end
+  end
+
+  return orig_echo(chunks, history, opts)
 end
