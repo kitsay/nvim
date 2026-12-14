@@ -3,14 +3,6 @@
 -- ===========================
 return {
   {
-    "mg979/vim-visual-multi",
-    keys = {
-      { "<C-n>", mode = { "n", "v" } },
-      { "<C-Down>" },
-      { "<C-Up>" },
-    },
-  },
-  {
     "mbbill/undotree",
     keys = {
       { "<leader>ut", vim.cmd.UndotreeToggle, desc = "Toggle Undotree" },
