@@ -71,4 +71,3 @@ vim.keymap.set("n", ";li", "<Cmd>e ~/.local/state/nvim/lsp.log<CR>", { desc = "L
 -- VISUAL MODE
 -- ============================================
 vim.keymap.set({ "v", "x" }, "<Leader>y", '"+y', { desc = "Yank to Clipboard" })
-

@@ -1,7 +1,7 @@
 -- =======================================
 -- disable accidental macro recording on q
 -- =======================================
-vim.keymap.set({"n", "v"}, "q", "<nop>")
+vim.keymap.set({ "n", "v" }, "q", "<nop>")
 vim.keymap.set("n", "<M-t>", "<nop>")
 vim.keymap.set("n", "<M-r>", function()
   if vim.fn.reg_recording() == "" then
@@ -28,8 +28,8 @@ vim.keymap.set("i", "<Down>", "<C-o>gj")
 -- ==============================
 -- Normal and visual
 -- ==============================
-vim.keymap.set({"n", "v"}, "<Up>", "g<Up>")
-vim.keymap.set({"n", "v"}, "<Down>", "g<Down>")
+vim.keymap.set({ "n", "v" }, "<Up>", "g<Up>")
+vim.keymap.set({ "n", "v" }, "<Down>", "g<Down>")
 
 -- ==============================
 -- Fast quit

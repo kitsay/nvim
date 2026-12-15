@@ -321,7 +321,6 @@ function M.setup(opts)
   vim.api.nvim_create_user_command("AutosaveToggle", M.toggle, {})
   vim.api.nvim_create_user_command("AutosaveToggleFormat", M.toggle_format, {})
   vim.api.nvim_create_user_command("AutosaveToggleNotify", M.toggle_notify, {})
-
 end
 
 return M

@@ -349,4 +349,3 @@ _G.build_statusline = function()
 end
 
 vim.o.statusline = "%!v:lua.build_statusline()"
-

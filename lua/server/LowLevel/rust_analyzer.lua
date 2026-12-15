@@ -15,7 +15,7 @@ vim.lsp.config("rust_analyzer", {
         disabled = { "unresolved-proc-macro", "unresolved-macro-call" },
         experimental = { enable = false },
       },
-      cachePriming = { enable = false},
+      cachePriming = { enable = false },
       checkOnSave = true,
       files = { excludeDirs = { ".git" }, watcher = "client" },
     },

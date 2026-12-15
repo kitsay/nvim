@@ -20,7 +20,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       fzf.lsp_code_actions(opts)
     end, { buffer = bufnr, desc = "LSP Code Actions (fzf-lua)" })
 
-
     vim.keymap.set("n", "grn", vim.lsp.buf.rename, { buffer = bufnr, desc = "LSP Rename" })
   end,
 })

@@ -45,7 +45,7 @@ vim.g.loaded_python3_provider = 0
 -- ================================================
 -- Leader and keymap
 -- ================================================
--- global leader 
+-- global leader
 vim.g.mapleader = " "
 
 -- gloabl alias
@@ -60,7 +60,7 @@ vim.keymap.set("n", "|", "<Nop>", { noremap = true })
 vim.keymap.set("n", "=", "<Nop>", { noremap = true })
 vim.keymap.set("n", ",", "<Nop>", { noremap = true })
 -- ================================================
--- Core 
+-- Core
 -- ================================================
 vim.o.updatetime = 300
 vim.o.ttimeoutlen = 0

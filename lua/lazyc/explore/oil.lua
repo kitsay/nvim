@@ -1,6 +1,5 @@
 -- lua/config/oil.lua
-local function setup_oil()
-end
+local function setup_oil() end
 
 vim.api.nvim_create_autocmd("VimEnter", {
   once = true,
