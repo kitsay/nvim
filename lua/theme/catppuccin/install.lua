@@ -60,19 +60,4 @@ return {
     require("catppuccin").setup(opts)
   end,
 
-  {
-    "sainnhe/everforest",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.g.everforest_background = "hard" -- "soft" | "medium" | "hard"
-      vim.g.everforest_better_performance = 1
-
-      -- disable italics globally
-      vim.g.everforest_disable_italic_comment = 1
-
-      vim.o.background = "dark"
-      -- vim.cmd.colorscheme("everforest")
-    end,
-  },
 }
