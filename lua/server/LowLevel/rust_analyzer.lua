@@ -6,7 +6,12 @@ vim.lsp.config("rust_analyzer", {
   single_file_support = false,
   settings = {
     ["rust-analyzer"] = {
-      cargo = { allFeatures = false, buildScripts = { enable = false }, loadOutDirsFromCheck = false },
+      cargo = {
+        allFeatures = false,
+        buildScripts = { enable = false },
+        loadOutDirsFromCheck = false,
+        targetDir = true,
+      },
       check = { command = "clippy", extraArgs = { "--no-deps" } },
       procMacro = { enable = true, attributes = { enable = false } },
       diagnostics = {
@@ -22,3 +27,4 @@ vim.lsp.config("rust_analyzer", {
   },
 })
 vim.lsp.enable("rust_analyzer")
+
