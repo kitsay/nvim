@@ -72,9 +72,9 @@ vim.o.confirm = true
 -- ================================================
 vim.o.startofline = false
 vim.o.breakindent = true
-vim.o.tabstop = 2 -- Changed from 4
-vim.o.shiftwidth = 2 -- Changed from 4
-vim.o.softtabstop = 2 -- Changed from 4
+vim.o.tabstop = 4 -- Changed from 4
+vim.o.shiftwidth = 4 -- Changed from 4
+vim.o.softtabstop = 4 -- Changed from 4
 vim.o.expandtab = true -- Keeps this as spaces (not tabs)
 -- ================================================
 -- Ui related
