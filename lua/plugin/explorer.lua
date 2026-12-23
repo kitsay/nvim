@@ -5,7 +5,10 @@ return {
   {
     "mikavilpas/yazi.nvim",
     version = "*",
-    lazy = true,
+
+    -- Note: This avoids the quickfix list unlike
+    -- lazy = false
+    event = "VeryLazy",
     dependencies = {
       { "nvim-lua/plenary.nvim", lazy = true },
     },
@@ -13,6 +16,7 @@ return {
       { ",", mode = { "n", "v" }, "<cmd>Yazi<cr>", desc = "Open yazi at current file" },
     },
     opts = {
+      open_for_directories = true,
       yazi_floating_window_border = "none", -- see border types below
       yazi_floating_window_winblend = 0, -- 0-100 transparency
       floating_window_scaling_factor = 1, -- window size %
