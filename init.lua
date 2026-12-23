@@ -18,17 +18,11 @@ require("module")
 require("server")
 require("lazyc.mini.tabline_motion")
 
--- Lazy parsers
--- priority = last
-require("treesitters.lazy")
-
 -- lua/lazy/
 require("lazyc.explore.oil")
 require("lazyc.explore.fzf")
 require("lazyc.mini.miniclues")
 require("lazyc.mini.indent")
 
-require("theme.theme_caller").setup();
-require("theme.bg_caller").setup();
-
-
+require("theme.theme_caller").setup()
+require("theme.bg_caller").setup()
