@@ -23,6 +23,7 @@ local ft_servers = {
   html = "server.Web.html",
   typescript = "server.Web.ts_ls",
   javascript = "server.Web.ts_ls",
+    typescriptreact = "server.Web.ts_ls",
   go = "server.Web.gopls",
 }
 
