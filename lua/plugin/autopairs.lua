@@ -23,7 +23,7 @@ return {
 
   {
     "windwp/nvim-ts-autotag",
-    ft = { "html", "javascript", "typescript" },
+    ft = { "html", "javascript", "typescript", "typescriptreact", "javascriptreact" },
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     config = function()
       require("nvim-ts-autotag").setup({

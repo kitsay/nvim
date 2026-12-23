@@ -20,6 +20,7 @@ local servers = {
   "server.Web.html",
   "server.Web.ts_ls",
   "server.Web.gopls",
+  "server.emmet",
 }
 
 for _, server in ipairs(servers) do
