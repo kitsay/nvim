@@ -5,16 +5,16 @@ vim.keymap.set("n", "<Leader>bs", "<Cmd>w<CR>", { desc = "Buffer Save [Only for 
 vim.keymap.set("n", "<Leader>bc", "<Cmd>%d<CR>", { desc = "Buffer Remove data [!RISKY!]" })
 vim.keymap.set("n", "<Leader>bd", "<Cmd>bdelete<CR>", { desc = "Buffer Close [SAFE]" })
 vim.keymap.set("n", "<Leader>bb", function()
-  vim.cmd("FzfLua buffers")
+    vim.cmd("FzfLua buffers")
 end, { desc = "Pick buffer" })
 -- ============================================
 -- RELOAD
 -- ============================================
 vim.keymap.set(
-  "n",
-  "<Leader>rr",
-  "<Cmd>mksession! Session.vim | restart source Session.vim<CR>",
-  { desc = "Restart (Save & Restore Session)" }
+    "n",
+    "<Leader>rr",
+    "<Cmd>mksession! Session.vim | restart source Session.vim<CR>",
+    { desc = "Restart (Save & Restore Session)" }
 )
 vim.keymap.set("n", "<Leader>rs", "<Cmd>restart<CR>", { desc = "Restart Safely (Fails if Unsaved)" })
 vim.keymap.set("n", "<Leader>rf", "<Cmd>restart +qall!<CR>", { desc = "Restart & Discard Unsaved Changes" })
@@ -36,8 +36,8 @@ vim.keymap.set("n", "<Leader>uw", "<Cmd>set wrap!<CR>", { desc = "Word Wrap" })
 vim.keymap.set("n", "<Leader>uc", "<Cmd>set cursorline!<CR>", { desc = "Cursor Line" })
 vim.keymap.set("n", "<Leader>uh", "<Cmd>set hlsearch!<CR>", { desc = "Highlight Search" })
 vim.keymap.set("n", "<Space>uc", function()
-  vim.fn.setreg("/", "")
-  vim.cmd("nohlsearch")
+    vim.fn.setreg("/", "")
+    vim.cmd("nohlsearch")
 end, { desc = "Clear search" })
 -- ============================================
 -- SAVE

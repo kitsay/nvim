@@ -1,30 +1,29 @@
 -- user/config/server/LowLevel/rust_analyzer.lua
 vim.lsp.config("rust_analyzer", {
-  cmd = { "rust-analyzer" },
-  filetypes = { "rust" },
-  root_markers = { "Cargo.toml" },
-  single_file_support = false,
-  settings = {
-    ["rust-analyzer"] = {
-      cargo = {
-        allFeatures = false,
-        buildScripts = { enable = false },
-        loadOutDirsFromCheck = false,
-        targetDir = true,
-      },
-      check = { command = "clippy", extraArgs = { "--no-deps" } },
-      procMacro = { enable = true, attributes = { enable = false } },
-      diagnostics = {
-        enable = true,
-        refresh = { workspace = { enable = true } },
-        disabled = { "unresolved-proc-macro", "unresolved-macro-call" },
-        experimental = { enable = false },
-      },
-      cachePriming = { enable = false },
-      checkOnSave = true,
-      files = { excludeDirs = { ".git" }, watcher = "client" },
+    cmd = { "rust-analyzer" },
+    filetypes = { "rust" },
+    root_markers = { "Cargo.toml" },
+    single_file_support = false,
+    settings = {
+        ["rust-analyzer"] = {
+            cargo = {
+                allFeatures = false,
+                buildScripts = { enable = false },
+                loadOutDirsFromCheck = false,
+                targetDir = true,
+            },
+            check = { command = "clippy", extraArgs = { "--no-deps" } },
+            procMacro = { enable = true, attributes = { enable = false } },
+            diagnostics = {
+                enable = true,
+                refresh = { workspace = { enable = true } },
+                disabled = { "unresolved-proc-macro", "unresolved-macro-call" },
+                experimental = { enable = false },
+            },
+            cachePriming = { enable = false },
+            checkOnSave = true,
+            files = { excludeDirs = { ".git" }, watcher = "client" },
+        },
     },
-  },
 })
 vim.lsp.enable("rust_analyzer")
-

@@ -66,28 +66,28 @@ _G.PuSessionSnapshot = nil
 vim.o.sessionoptions = "buffers,tabpages,winsize,winpos"
 
 local function ensure_dir()
-  if vim.fn.isdirectory(M.session_dir) == 0 then
-    vim.fn.mkdir(M.session_dir, "p")
-  end
+    if vim.fn.isdirectory(M.session_dir) == 0 then
+        vim.fn.mkdir(M.session_dir, "p")
+    end
 end
 
 local function session_path(name)
-  return M.session_dir .. name .. ".vim"
+    return M.session_dir .. name .. ".vim"
 end
 
 local function file_exists(path)
-  return vim.fn.filereadable(path) == 1
+    return vim.fn.filereadable(path) == 1
 end
 
 local function list_sessions()
-  ensure_dir()
-  local files = vim.fn.globpath(M.session_dir, "*.vim", false, true)
-  local names = {}
-  for _, f in ipairs(files) do
-    table.insert(names, vim.fn.fnamemodify(f, ":t:r"))
-  end
-  table.sort(names)
-  return names
+    ensure_dir()
+    local files = vim.fn.globpath(M.session_dir, "*.vim", false, true)
+    local names = {}
+    for _, f in ipairs(files) do
+        table.insert(names, vim.fn.fnamemodify(f, ":t:r"))
+    end
+    table.sort(names)
+    return names
 end
 
 -- Stop anything that could outlive the buffers/windows it's attached
@@ -95,49 +95,49 @@ end
 -- loading a different session (so nothing from the old one lingers)
 -- and on VimLeavePre (so quitting nvim directly never leaves zombies).
 local function kill_zombies()
-  for _, client in ipairs(vim.lsp.get_clients()) do
-    client:stop(true) -- force stop, don't wait for graceful shutdown
-  end
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buftype == "terminal" then
-      local chan = vim.b[buf].terminal_job_id
-      if chan then
-        pcall(vim.fn.jobstop, chan)
-      end
+    for _, client in ipairs(vim.lsp.get_clients()) do
+        client:stop(true) -- force stop, don't wait for graceful shutdown
     end
-  end
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buftype == "terminal" then
+            local chan = vim.b[buf].terminal_job_id
+            if chan then
+                pcall(vim.fn.jobstop, chan)
+            end
+        end
+    end
 end
 
 -- Nuke all buffers/windows/tabs before loading a session so what you
 -- get is EXACTLY what's in the session file — never a merge with
 -- whatever happened to already be open (i.e. always fresh, never stale).
 local function reset_editor_state()
-  kill_zombies()
-  vim.cmd("silent! tabonly")
-  vim.cmd("silent! only")
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.api.nvim_buf_is_valid(buf) then
-      pcall(vim.api.nvim_buf_delete, buf, { force = true })
+    kill_zombies()
+    vim.cmd("silent! tabonly")
+    vim.cmd("silent! only")
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.api.nvim_buf_is_valid(buf) then
+            pcall(vim.api.nvim_buf_delete, buf, { force = true })
+        end
     end
-  end
 end
 
 -- Call this right after a successful create/load/save: marks the
 -- session as loaded, records its name, clears the unsaved flag.
 local function mark_loaded(name)
-  M.current_session = name
-  _G.PuSessionLoaded = name
-  _G.PuSessionUnsaved = false
-  _G.PuSessionSnapshot = true
+    M.current_session = name
+    _G.PuSessionLoaded = name
+    _G.PuSessionUnsaved = false
+    _G.PuSessionSnapshot = true
 end
 
 -- Call this when there's no longer an active session (e.g. it was
 -- deleted out from under us).
 local function mark_unloaded()
-  M.current_session = nil
-  _G.PuSessionLoaded = false
-  _G.PuSessionUnsaved = false
-  _G.PuSessionSnapshot = nil
+    M.current_session = nil
+    _G.PuSessionLoaded = false
+    _G.PuSessionUnsaved = false
+    _G.PuSessionSnapshot = nil
 end
 
 -- ---------------------------------------------------------------------
@@ -146,97 +146,97 @@ end
 -- ---------------------------------------------------------------------
 
 local function save_session()
-  if not M.current_session then
-    return
-  end
-  vim.cmd("mksession! " .. vim.fn.fnameescape(session_path(M.current_session)))
-  _G.PuSessionUnsaved = false
+    if not M.current_session then
+        return
+    end
+    vim.cmd("mksession! " .. vim.fn.fnameescape(session_path(M.current_session)))
+    _G.PuSessionUnsaved = false
 end
 
 -- Invoked from the structural add/remove events only — never plain
 -- navigation (bufnext/bufprev/tabnext/tabprev, <C-w>w, etc.). No-ops
 -- if no session is currently loaded.
 local function on_change()
-  if not M.current_session then
-    return
-  end
-  _G.PuSessionUnsaved = true
-  save_session()
+    if not M.current_session then
+        return
+    end
+    _G.PuSessionUnsaved = true
+    save_session()
 end
 
 --- Returns the loaded session's name (truthy string) if a session is
 --- currently loaded, or `false` otherwise.
 function M.is_session_loaded()
-  return _G.PuSessionLoaded
+    return _G.PuSessionLoaded
 end
 
 --- Returns true only transiently — saves are synchronous now, so this
 --- is effectively always false except for the instant inside a save.
 --- Kept for API compatibility with anything reading it (e.g. statusline).
 function M.is_unsaved()
-  return _G.PuSessionUnsaved
+    return _G.PuSessionUnsaved
 end
 
 --- <leader>sc — Session Create
 -- Name must be unique; refuses (does not overwrite) if it exists.
 -- Once created, the session becomes the autosave target.
 function M.session_create()
-  ensure_dir()
-  vim.ui.input({ prompt = "New session name: " }, function(name)
-    if not name or name == "" then
-      vim.notify("Session create cancelled", vim.log.levels.WARN)
-      return
-    end
-    if file_exists(session_path(name)) then
-      vim.notify("Session '" .. name .. "' already exists", vim.log.levels.ERROR)
-      return
-    end
-    vim.cmd("mksession! " .. vim.fn.fnameescape(session_path(name)))
-    mark_loaded(name)
-    vim.notify("Session created (autosave enabled): " .. name)
-  end)
+    ensure_dir()
+    vim.ui.input({ prompt = "New session name: " }, function(name)
+        if not name or name == "" then
+            vim.notify("Session create cancelled", vim.log.levels.WARN)
+            return
+        end
+        if file_exists(session_path(name)) then
+            vim.notify("Session '" .. name .. "' already exists", vim.log.levels.ERROR)
+            return
+        end
+        vim.cmd("mksession! " .. vim.fn.fnameescape(session_path(name)))
+        mark_loaded(name)
+        vim.notify("Session created (autosave enabled): " .. name)
+    end)
 end
 
 --- <leader>sf — Session Find / Load
 -- Fuzzy-pick a session from PuSession/ and load it fresh (reset first).
 -- Once loaded, the session becomes the autosave target.
 function M.session_find()
-  ensure_dir()
-  local sessions = list_sessions()
-  if #sessions == 0 then
-    vim.notify("No sessions found in " .. M.session_dir, vim.log.levels.WARN)
-    return
-  end
+    ensure_dir()
+    local sessions = list_sessions()
+    if #sessions == 0 then
+        vim.notify("No sessions found in " .. M.session_dir, vim.log.levels.WARN)
+        return
+    end
 
-  fzf.fzf_exec(sessions, {
-    prompt = "Sessions❯ ",
-    fzf_opts = { ["--no-multi"] = "" },
-    actions = {
-      ["default"] = function(selected)
-        if not selected or #selected == 0 then
-          return
-        end
-        local name = selected[1]
-        local path = session_path(name)
-        if not file_exists(path) then
-          vim.notify("Session file missing: " .. path, vim.log.levels.ERROR)
-          return
-        end
-        -- Detach autosave BEFORE tearing anything down, so the
-        -- BufDelete/WinClosed/TabClosed events fired by
-        -- reset_editor_state(), and the BufAdd/WinNew/TabNew events
-        -- fired by sourcing the new session below, don't trigger
-        -- on_change() -> save_session() against the OLD session's
-        -- name (which would clobber the old session's file on disk
-        -- with a half-torn-down or half-loaded layout).
-        mark_unloaded()
-        reset_editor_state()
-        vim.cmd("silent! source " .. vim.fn.fnameescape(path))
-        mark_loaded(name)
-        vim.notify("Loaded session (autosave enabled): " .. name)
-      end,
-    },
-  })
+    fzf.fzf_exec(sessions, {
+        prompt = "Sessions❯ ",
+        fzf_opts = { ["--no-multi"] = "" },
+        actions = {
+            ["default"] = function(selected)
+                if not selected or #selected == 0 then
+                    return
+                end
+                local name = selected[1]
+                local path = session_path(name)
+                if not file_exists(path) then
+                    vim.notify("Session file missing: " .. path, vim.log.levels.ERROR)
+                    return
+                end
+                -- Detach autosave BEFORE tearing anything down, so the
+                -- BufDelete/WinClosed/TabClosed events fired by
+                -- reset_editor_state(), and the BufAdd/WinNew/TabNew events
+                -- fired by sourcing the new session below, don't trigger
+                -- on_change() -> save_session() against the OLD session's
+                -- name (which would clobber the old session's file on disk
+                -- with a half-torn-down or half-loaded layout).
+                mark_unloaded()
+                reset_editor_state()
+                vim.cmd("silent! source " .. vim.fn.fnameescape(path))
+                mark_loaded(name)
+                vim.notify("Loaded session (autosave enabled): " .. name)
+            end,
+        },
+    })
 end
 
 --- <leader>sd — Session Delete
@@ -244,42 +244,42 @@ end
 -- entry/entries and reloads the list IN PLACE — the fzf window never
 -- closes, so you can keep bulk-deleting until you hit <Esc>.
 function M.session_delete()
-  ensure_dir()
-  local sessions = list_sessions()
-  if #sessions == 0 then
-    vim.notify("No sessions to delete", vim.log.levels.INFO)
-    return
-  end
+    ensure_dir()
+    local sessions = list_sessions()
+    if #sessions == 0 then
+        vim.notify("No sessions to delete", vim.log.levels.INFO)
+        return
+    end
 
-  fzf.fzf_exec(sessions, {
-    prompt = "Delete Session(s) <C-x>❯ ",
-    fzf_opts = { ["--multi"] = "" },
-    actions = {
-      ["default"] = false, -- disable enter; this picker is delete-only
-      ["ctrl-x"] = function(selected)
-        if not selected or #selected == 0 then
-          return
-        end
-        for _, name in ipairs(selected) do
-          local path = session_path(name)
-          if file_exists(path) then
-            if vim.uv.fs_unlink(path) then
-              if M.current_session == name then
-                mark_unloaded()
-              end
-              vim.notify("Deleted session: " .. name)
-            else
-              vim.notify("Failed to delete: " .. name, vim.log.levels.ERROR)
-            end
-          end
-        end
-        -- Re-open the picker with the refreshed list immediately, so
-        -- bulk-deleting feels continuous even though fzf itself can't
-        -- truly "reload in place" from a static-table contents source.
-        vim.schedule(M.session_delete)
-      end,
-    },
-  })
+    fzf.fzf_exec(sessions, {
+        prompt = "Delete Session(s) <C-x>❯ ",
+        fzf_opts = { ["--multi"] = "" },
+        actions = {
+            ["default"] = false, -- disable enter; this picker is delete-only
+            ["ctrl-x"] = function(selected)
+                if not selected or #selected == 0 then
+                    return
+                end
+                for _, name in ipairs(selected) do
+                    local path = session_path(name)
+                    if file_exists(path) then
+                        if vim.uv.fs_unlink(path) then
+                            if M.current_session == name then
+                                mark_unloaded()
+                            end
+                            vim.notify("Deleted session: " .. name)
+                        else
+                            vim.notify("Failed to delete: " .. name, vim.log.levels.ERROR)
+                        end
+                    end
+                end
+                -- Re-open the picker with the refreshed list immediately, so
+                -- bulk-deleting feels continuous even though fzf itself can't
+                -- truly "reload in place" from a static-table contents source.
+                vim.schedule(M.session_delete)
+            end,
+        },
+    })
 end
 
 -- ---------------------------------------------------------------------
@@ -308,8 +308,8 @@ vim.api.nvim_create_autocmd("TabClosed", { group = aug, callback = on_change })
 -- nothing outlives nvim. Saves no longer need flushing here since
 -- every change is already saved synchronously the moment it happens.
 vim.api.nvim_create_autocmd("VimLeavePre", {
-  group = aug,
-  callback = kill_zombies,
+    group = aug,
+    callback = kill_zombies,
 })
 
 -- Keymaps
