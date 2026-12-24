@@ -18,9 +18,9 @@ local servers = {
   "server.Utilities.jsonls",
   "server.Web.css_ls",
   "server.Web.html",
-  "server.Web.ts_ls",
   "server.Web.gopls",
   "server.emmet",
+  "server.tsc",
 }
 
 for _, server in ipairs(servers) do
