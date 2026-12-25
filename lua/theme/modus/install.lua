@@ -7,6 +7,12 @@ return {
             -- Theme comes in two styles `modus_operandi` and `modus_vivendi`
             -- `auto` will automatically set style based on background set with vim.o.background
             style = "auto",
+            styles = {
+                comments = { italic = false },
+                keywords = { italic = false },
+                functions = { italic = false },
+                variables = { italic = false },
+            },
 
             -- Theme comes in four variants `default`, `tinted`, `deuteranopia`, and `tritanopia`
             variants = {
@@ -18,15 +24,7 @@ return {
             hide_inactive_statusline = false, -- Hide statuslines on inactive windows. Works with the standard **StatusLine**, **LuaLine** and **mini.statusline**
             line_nr_column_background = true, -- Distinct background colors in line number column. `false` will disable background color and fallback to Normal background
             sign_column_background = true, -- Distinct background colors in sign column. `false` will disable background color and fallback to Normal background
-            styles = {
-                -- Style to be applied to different syntax groups
-                -- Value is any valid attr-list value for `:help nvim_set_hl`
-                comments = { italic = true },
-                keywords = { italic = true },
-                functions = {},
-                variables = {},
-            },
-
+            ---
             --- You can override specific color groups to use other groups or a hex color
             --- Function will be called with a ColorScheme table
             --- Refer to `extras/lua/modus_operandi.lua` or `extras/lua/modus_vivendi.lua` for the ColorScheme table
