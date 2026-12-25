@@ -17,8 +17,22 @@ vim.opt.rtp:prepend(lazypath)
 -- =====================
 require("lazy").setup({
     spec = {
+        -- Note: The themes tokyonight and 
+        --       catppuccin are by default
+        --       disabled. 
+        --
+        --       While Modus is enabled.
+        --       Take no stress about bloated plugins
+        --       cuz `enabled = fasle` in specs don't
+        --       download the plugin.
+        --
+        --       Whenever have to use them, just
+        --       write `enabled = true`.
         { import = "theme.tokyonight.install" },
         { import = "theme.catppuccin.install" },
+        { import = "theme.modus.install" },
+
+        -- This is the rest of plugin files.
         { import = "plugin.snippets" },
         { import = "plugin.completion" },
         { import = "plugin.formatting" },
