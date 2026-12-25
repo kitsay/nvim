@@ -1,5 +1,7 @@
 return {
+
     "catppuccin/nvim",
+    enabled = false,  -- keep it off to avoid unneceasary download
     lazy = false,
     name = "catppuccin",
     priority = 900,
