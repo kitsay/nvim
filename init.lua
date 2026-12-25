@@ -24,5 +24,4 @@ require("lazyc.explore.fzf")
 require("lazyc.mini.miniclues")
 require("lazyc.mini.indent")
 
-require("theme.theme_caller").setup()
-require("theme.bg_caller").setup()
+require("theme.toggle")
