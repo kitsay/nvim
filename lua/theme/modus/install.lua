@@ -38,6 +38,18 @@ return {
             ---@param colors ColorScheme
             -- 2. Specific highlight group overrides (can reference the updated `colors` table)
             on_highlights = function(hl, colors)
+                -- Keep CursorLineNr background identical to the rest of the number column
+                -- (Works automatically for both modus_operandi and modus_vivendi)
+                hl.CursorLineNr = {
+                    fg = colors.fg_main,
+                    bg = colors.bg_dim, -- Use "NONE" or colors.bg_main if line_nr_column_background = false
+                    bold = true,
+                }
+
+                -- Optional: if you also want the sign column on the cursor line to match
+                hl.CursorLineSign = {
+                    bg = colors.bg_dim, -- Use "NONE" if sign_column_background = false
+                }
                 local is_day = vim.o.background == "light"
 
                 if is_day then
