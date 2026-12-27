@@ -21,7 +21,6 @@ require("lazyc.mini.tabline_motion")
 require("lazyc.explore.oil")
 require("lazyc.explore.fzf")
 require("lazyc.mini.miniclues")
-require("lazyc.mini.indent")
 
 require("theme.toggle")
 local function clear_term_colors()

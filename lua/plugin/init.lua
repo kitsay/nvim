@@ -34,6 +34,7 @@ require("lazy").setup({
 
         -- This is the rest of plugin files.
         { import = "plugin.snippets" },
+        { import = "plugin.indent_guides" },
         { import = "plugin.completion" },
         { import = "plugin.formatting" },
         { import = "plugin.treesitter" },

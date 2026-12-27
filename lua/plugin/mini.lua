@@ -16,14 +16,6 @@ return {
         end,
     },
     {
-        "lukas-reineke/indent-blankline.nvim",
-        lazy = true,
-    },
-    {
-        "echasnovski/mini.indentscope",
-        lazy = true,
-    },
-    {
         {
             "echasnovski/mini.move",
             lazy = true,
