@@ -80,6 +80,8 @@ return {
 
                     hl.IblIndent = { fg = "#4a4f69", nocombine = true } -- border (step up from #26293d; use #61647a for stronger)
                     hl.MiniIndentscopeSymbol = { fg = "#79a8ff", nocombine = true } -- blue_warmer
+
+                    hl.CursorLine = { bg = "#23283e" }
                 end
             end,
         })
