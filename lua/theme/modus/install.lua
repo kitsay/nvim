@@ -63,6 +63,9 @@ return {
                     hl.MiniTablineModifiedHidden = { fg = "#884900", bg = "#efe9dd" } -- warm ochre on bg_dim
                     hl.MiniTablineModifiedCurrent = { fg = "#884900", bg = "#c9d4e8", bold = true } -- bold ochre on active blue pill
                     hl.MiniTablineModifiedVisible = { fg = "#884900", bg = "#e4ded2" } -- warm ochre on subtle warm sand
+
+                    hl.IblIndent = { fg = "#b5aca8", nocombine = true } -- border (step up from #dfd5cf; use #9f9690 for stronger)
+                    hl.MiniIndentscopeSymbol = { fg = "#3548cf", nocombine = true } -- blue_warmer
                 else
                     -- Native modus_vivendi (tinted) palette mapping for mini.tabline
                     hl.MiniTablineFill = { bg = "#0d0e1c" } -- bg_main
@@ -74,6 +77,9 @@ return {
                     hl.MiniTablineModifiedHidden = { fg = "#d0bc00", bg = "#1d2235" } -- yellow on bg_dim
                     hl.MiniTablineModifiedCurrent = { fg = "#fec43f", bg = "#4a4f69", bold = true } -- yellow_warmer on bg_active
                     hl.MiniTablineModifiedVisible = { fg = "#fec43f", bg = "#2b3045" } -- yellow_warmer on bg_inactive
+
+                    hl.IblIndent = { fg = "#4a4f69", nocombine = true } -- border (step up from #26293d; use #61647a for stronger)
+                    hl.MiniIndentscopeSymbol = { fg = "#79a8ff", nocombine = true } -- blue_warmer
                 end
             end,
         })
