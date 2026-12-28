@@ -16,7 +16,10 @@ return {
     {
         "lukas-reineke/indent-blankline.nvim",
         main = "ibl",
-        event = "VimEnter",
+        event = "VeryLazy",
+        -- keys = {
+        --     {"<leader>tg", "<cmd>IBLToggle<cr>", "Indent Guides"} 
+        -- },
         opts = {
             indent = {
                 char = "¦",
@@ -35,7 +38,7 @@ return {
     {
         "echasnovski/mini.indentscope",
         version = false,
-        event = "VimEnter",
+        event = "VeryLazy",
         init = function()
             -- mini.indentscope has no native exclude list, so disable it manually
             vim.api.nvim_create_autocmd("FileType", {
