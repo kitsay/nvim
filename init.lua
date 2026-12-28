@@ -17,11 +17,6 @@ require("module")
 require("server")
 require("lazyc.mini.tabline_motion")
 
--- lua/lazy/
-require("lazyc.explore.oil")
-require("lazyc.explore.fzf")
-require("lazyc.mini.miniclues")
-
 require("theme.toggle")
 local function clear_term_colors()
   for i = 0, 15 do

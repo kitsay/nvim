@@ -4,11 +4,70 @@
 return {
     {
         "echasnovski/mini.clue",
-        lazy = true,
+        event = "VeryLazy",
+        opts = function() -- runs only after the plugin is loaded
+            local clue = require("mini.clue")
+
+            local triggers = {}
+            local function add(modes, keys)
+                for _, mode in ipairs(modes) do
+                    for _, key in ipairs(keys) do
+                        table.insert(triggers, { mode = mode, keys = key })
+                    end
+                end
+            end
+
+            add({ "n", "x", "o" }, { "<Leader>" })
+            add({ "n", "x" }, { "<LocalLeader>", ";", "|", "=", ",", "g", "z", "[", "]" })
+            add({ "n" }, { "<C-w>", "'", "`", '"' })
+            add({ "i" }, { "<C-x>", "<C-r>" })
+            add({ "c" }, { "<C-r>" })
+
+            local clues = {
+                clue.gen_clues.builtin_completion(),
+                clue.gen_clues.g(),
+                clue.gen_clues.marks(),
+                clue.gen_clues.registers(),
+                clue.gen_clues.windows(),
+                clue.gen_clues.z(),
+                clue.gen_clues.square_brackets(),
+                { mode = "x", keys = "<Leader>r", desc = "󰛔 Replace" },
+            }
+
+            local groups = {
+                ["<Leader>b"] = "󰓩 Buffers",
+                ["<Leader>f"] = "󰍉 Find Files",
+                ["<Leader>l"] = "󰾆 Lazy",
+                ["<Leader>p"] = "󰅇 Paste",
+                ["<Leader>q"] = "󰗼 Quit",
+                ["<Leader>qf"] = "󰗼 Force Quit",
+                ["<Leader>r"] = "󰑓 Reload",
+                ["<Leader>s"] = "󰆓 Sessions",
+                ["<Leader>u"] = "󰔡 Toggles",
+                ["<Leader>w"] = "󰆓 Advanced Save",
+                ["<Leader>wf"] = "󰆓 Force Save",
+                ["<Leader>y"] = "󰅎 Yank",
+                [";g"] = "󰊢 LazyGit",
+                [";l"] = " Log",
+            }
+            for keys, desc in pairs(groups) do
+                table.insert(clues, { mode = "n", keys = keys, desc = desc })
+            end
+
+            return {
+                window = { delay = 50, config = { border = "rounded" } },
+                triggers = triggers,
+                clues = clues,
+            }
+        end,
+        config = function(_, opts)
+            require("lazyc.mini.miniclues")(opts)
+        end,
     },
     {
         "echasnovski/mini.icons",
-        lazy = false,
+        -- lazy = false,
+        event = "VeryLazy",
         opts = {},
         config = function()
             require("mini.icons").setup()
