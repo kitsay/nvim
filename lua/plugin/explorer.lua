@@ -32,7 +32,7 @@ return {
     },
     {
         "ibhagwan/fzf-lua",
-        event = VeryLazy,
+        event = "VeryLazy",
         opts = {
             file_icon_padding = " ",
             winopts = {

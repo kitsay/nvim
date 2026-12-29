@@ -38,7 +38,6 @@
 --                           (and its statusline usage) if unused.
 
 local M = {}
-local fzf = require("fzf-lua")
 
 -- All sessions live here, one file per session, named by the user.
 M.session_dir = vim.fn.stdpath("data") .. "/PuSession/"
@@ -208,6 +207,7 @@ function M.session_find()
         return
     end
 
+    local fzf = require("fzf-lua")
     fzf.fzf_exec(sessions, {
         prompt = "Sessions❯ ",
         fzf_opts = { ["--no-multi"] = "" },
@@ -251,6 +251,7 @@ function M.session_delete()
         return
     end
 
+    local fzf = require("fzf-lua")
     fzf.fzf_exec(sessions, {
         prompt = "Delete Session(s) <C-x>❯ ",
         fzf_opts = { ["--multi"] = "" },
