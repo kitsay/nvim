@@ -81,6 +81,16 @@ return {
                     hl.IblIndent = { fg = "#4a4f69", nocombine = true } -- border (step up from #26293d; use #61647a for stronger)
                     hl.MiniIndentscopeSymbol = { fg = "#79a8ff", nocombine = true } -- blue_warmer
 
+                    -- Comment fix
+                    hl.Comment = { fg = "#a3b5cc" }
+                    hl["@comment"] = { link = "Comment" }
+                    hl["@comment.documentation"] = { link = "Comment" }
+                    hl["@comment.todo"] = { link = "Comment" }
+                    hl["@comment.note"] = { link = "Comment" }
+                    hl["@comment.warning"] = { link = "Comment" }
+                    hl["@comment.error"] = { link = "Comment" }
+                    hl["@lsp.type.comment"] = { link = "Comment" }
+
                     hl.CursorLine = { bg = "#23283e" }
                 end
             end,
