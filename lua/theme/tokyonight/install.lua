@@ -46,7 +46,6 @@ return {
 
             -- Cursor
             hl.Cursor = { fg = "#1e2030", bg = "#ffffff", bold = true }
-            hl.lCursor = { fg = "#1e2030", bg = "#ffffff", bold = true }
 
             -- Separators
             hl.WinSeparator = { fg = "#65bcff", bold = true }
