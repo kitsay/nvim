@@ -29,7 +29,11 @@ local disabled_built_ins = {
     "vimballPlugin",
     "zip",
     "zipPlugin",
+    "nvim_dir_plugin"
 }
+
+vim.g.loaded_nvim_dir_plugin = 1
+
 
 for _, plugin in ipairs(disabled_built_ins) do
     vim.g["loaded_" .. plugin] = 1
