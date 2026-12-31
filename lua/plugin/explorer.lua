@@ -56,9 +56,7 @@ return {
             fzf_opts = {
                 ["--wrap"] = true,
             },
-            fzf_colors = {
-                true,
-            },
+            fzf_colors = true,
             files = {
                 prompt = " ",
                 multiprocess = true,
@@ -76,10 +74,12 @@ return {
                 color_icons = true,
             },
         },
-        config = function()
+        config = function(_, opts)
+            require("fzf-lua").setup(opts)
             require("lazyc.explore.fzf_map")
         end,
     },
+
     {
         url = "https://codeberg.org/andyg/leap.nvim",
         lazy = true,
