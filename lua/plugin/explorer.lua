@@ -34,6 +34,7 @@ return {
         "ibhagwan/fzf-lua",
         event = "VeryLazy",
         opts = {
+            ui_select = {},
             file_icon_padding = " ",
             winopts = {
                 height = 0.85,
