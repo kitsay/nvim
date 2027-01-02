@@ -71,3 +71,7 @@ vim.keymap.set("n", ";li", "<Cmd>e ~/.local/state/nvim/lsp.log<CR>", { desc = "L
 -- VISUAL MODE
 -- ============================================
 vim.keymap.set({ "v", "x" }, "<Leader>y", '"+y', { desc = "Yank to Clipboard" })
+
+-- To move in Tabpages
+vim.keymap.set({ "n", "t" }, "<C-k>", "<cmd>tabprevious<cr>", { silent = true, desc = "Previous tab" })
+vim.keymap.set({ "n", "t" }, "<C-j>", "<cmd>tabnext<cr>", { silent = true, desc = "Next tab" })
