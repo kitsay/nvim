@@ -118,29 +118,19 @@ return {
                     end
                 end
             end
+
+            -- Gray out the side being searched, even after a theme change
+            local function dim()
+                require("leap.user").set_backdrop_highlight("Comment")
+            end
+
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "LeapEnter",
+                group = vim.api.nvim_create_augroup("MyLeapDim", { clear = true }),
+                callback = dim,
+            })
+
+            dim() -- for the very first leap
         end,
     },
-    -- {
-    --   "kdheepak/lazygit.nvim",
-    --   lazy = true,
-    --   cmd = {
-    --     "LazyGit",
-    --     "LazyGitConfig",
-    --     "LazyGitCurrentFile",
-    --     "LazyGitFilter",
-    --     "LazyGitFilterCurrentFile",
-    --   },
-    --   dependencies = {
-    --     "nvim-lua/plenary.nvim",
-    --   },
-    --   keys = {
-    --     { "<M-g>", "<cmd>LazyGitCurrentFile<cr>", desc = "Open Repo of current file" },
-    --   },
-    --   config = function()
-    --     vim.g.lazygit_floating_window_winblend = 0
-    --     vim.g.lazygit_floating_window_scaling_factor = 1
-    --     vim.g.lazygit_floating_window_border_chars = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" }
-    --     vim.g.lazygit_use_neovim_remote = 0 -- fallback to 0 if neovim-remote not installed
-    --   end,
-    -- },
 }
