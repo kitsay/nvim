@@ -22,6 +22,8 @@ require("server")
 require("lazyc.mini.tabline_motion")
 
 require("theme.toggle")
+
+-- This makes the :terminal colors get your exact terminal colors not the theme defined colors.
 local function clear_term_colors()
   for i = 0, 15 do
     vim.g["terminal_color_" .. i] = nil
