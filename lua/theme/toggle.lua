@@ -1,12 +1,13 @@
 local file = vim.fn.stdpath("state") .. "/colorscheme"
-local default = "modus_vivendi"
-local current = default
+local dark = "github_dark_default"
+local light = "github_light_default"
+local current = dark
 
 local function apply(name)
   vim.g.colors_name = nil -- avoid reloading the old theme
-  if name == "modus_operandi" then
+  if name == light then
     vim.o.background = "light"
-  elseif name == "modus_vivendi" then
+  elseif name == dark then
     vim.o.background = "dark"
   end
 
@@ -25,8 +26,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   end,
 })
 
-apply(vim.fn.filereadable(file) == 1 and vim.fn.readfile(file)[1] or default)
+apply(vim.fn.filereadable(file) == 1 and vim.fn.readfile(file)[1] or dark)
 
 vim.keymap.set("n", "<leader>tt", function()
-  apply(current == "modus_operandi" and "modus_vivendi" or "modus_operandi")
-end, { desc = "Toggle Modus theme" })
+  apply(current == light and dark or light)
+end, { desc = "Toggle GitHub theme" })
